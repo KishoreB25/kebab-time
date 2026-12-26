@@ -1,0 +1,45 @@
+# Environment & secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+next-env.d.ts
+*.tsbuildinfo
+
+# Eval local scratch outputs
+evals/results.local.json
+evals/*.tmp.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Large local screenshots / scratch
+docs/design-refs/*.png
+docs/design-refs/*.jpg
