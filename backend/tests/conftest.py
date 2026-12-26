@@ -32,6 +32,16 @@ def migrated_test_db(test_db_url: str) -> str:
     cfg.set_main_option("script_location", str(BACKEND_DIR / "alembic"))
     cfg.set_main_option("sqlalchemy.url", test_db_url)
     command.upgrade(cfg, "head")
+
+    async def _seed_once() -> None:
+        engine = make_engine(test_db_url, pool_pre_ping=True)
+        try:
+            async with AsyncSession(engine, expire_on_commit=False) as session:
+                await seed_database(session)
+        finally:
+            await engine.dispose()
+
+    asyncio.run(_seed_once())
     return test_db_url
 
 
@@ -40,7 +50,6 @@ async def db_session(migrated_test_db: str) -> AsyncIterator[AsyncSession]:
     engine = make_engine(migrated_test_db, pool_pre_ping=True)
     try:
         async with AsyncSession(engine, expire_on_commit=False) as session:
-            await seed_database(session)
             yield session
     finally:
         await engine.dispose()
