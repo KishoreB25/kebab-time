@@ -4,6 +4,11 @@
 .env.*.local
 *.env
 !.env.example
+!.env.local.example
+
+# Neon local link metadata
+.neon
+.neon/
 
 # Python
 .venv/
