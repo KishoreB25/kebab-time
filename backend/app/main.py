@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.auth import router as auth_router
+from app.api.commerce import router as commerce_router
 from app.config import get_settings
 
 
@@ -27,6 +28,7 @@ def create_app() -> FastAPI:
         return {"ok": True}
 
     app.include_router(auth_router)
+    app.include_router(commerce_router)
 
     return app
 
