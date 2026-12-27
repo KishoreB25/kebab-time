@@ -48,3 +48,4 @@ Thumbs.db
 # Large local screenshots / scratch
 docs/design-refs/*.png
 docs/design-refs/*.jpg
+.playwright-mcp/
