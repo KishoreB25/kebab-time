@@ -9,6 +9,7 @@ import { ConfirmationCard } from "@/components/ConfirmationCard";
 import { GenieOrb3D, type OrbState } from "@/components/GenieOrb3D";
 import { LandingHome } from "@/components/LandingHome";
 import { ToolTrace } from "@/components/ToolTrace";
+import { VoiceButton } from "@/components/VoiceButton";
 import {
   ApiError,
   confirmOrderClick,
@@ -18,9 +19,11 @@ import {
   getProfile,
   getStoredSessionId,
   getStoredToken,
+  getSuggestions,
   setStoredSessionId,
   setStoredToken,
   streamChat,
+  type SuggestionPayload,
 } from "@/lib/api";
 import type {
   CartView,
@@ -55,6 +58,8 @@ export default function ChatPage() {
   const [orbState, setOrbState] = useState<OrbState>("idle");
   const [bootError, setBootError] = useState<string | null>(null);
   const [lastFailedText, setLastFailedText] = useState<string | null>(null);
+  const [suggestions, setSuggestions] = useState<SuggestionPayload | null>(null);
+  const [ttsEnabled, setTtsEnabled] = useState(false);
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   const refreshOrder = useCallback(async () => {
@@ -87,6 +92,7 @@ export default function ChatPage() {
         setProfile(p);
         setCart(c);
         setLatestOrder(orders[0] ?? null);
+        getSuggestions().then(setSuggestions).catch(() => {});
 
         if (storedSid) {
           const hist = await getChatSession(storedSid);
@@ -248,6 +254,21 @@ export default function ChatPage() {
     }
   }
 
+  // Bonus 11C: Optional TTS readout when assistant finishes a turn
+  const prevStreaming = useRef(false);
+  useEffect(() => {
+    if (prevStreaming.current && !streaming && ttsEnabled && typeof window !== "undefined" && "speechSynthesis" in window) {
+      const last = [...messages].reverse().find((m) => m.role === "assistant" && m.text);
+      if (last) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(last.text.slice(0, 320));
+        utter.lang = "en-IN";
+        window.speechSynthesis.speak(utter);
+      }
+    }
+    prevStreaming.current = streaming;
+  }, [streaming, ttsEnabled, messages]);
+
   async function handleConfirm(confirmationId: string) {
     setConfirmingId(confirmationId);
     setOrbState("thinking");
@@ -377,6 +398,19 @@ export default function ChatPage() {
         </div>
 
         <nav className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTtsEnabled((v) => !v)}
+            aria-pressed={ttsEnabled}
+            title="Read Genie replies aloud (Web Speech)"
+            className={`rounded-[8px] border px-2 py-1.5 text-xs font-medium ${
+              ttsEnabled
+                ? "border-[var(--primary)] bg-[#fff4e6] text-[var(--primary)]"
+                : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]"
+            }`}
+          >
+            {ttsEnabled ? "🔊 Voice on" : "🔇 Voice"}
+          </button>
           <Link
             href="/profile"
             className="rounded-[8px] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-warm)]"
@@ -414,11 +448,16 @@ export default function ChatPage() {
                     What are you craving today?
                   </h2>
                   <p className="mt-1 max-w-sm text-xs text-[var(--muted)]">
-                    Try English or Hinglish. Every dish is checked against your diet, allergies,
-                    and caps before it ever touches your cart.
+                    {suggestions
+                      ? `${suggestions.headline}${
+                          suggestions.weather?.temp_c !== null && suggestions.weather?.temp_c !== undefined
+                            ? ` · ${Math.round(suggestions.weather.temp_c)}°C (${suggestions.weather.condition})`
+                            : ""
+                        } · IST`
+                      : "Try English, Hinglish, or voice. Every dish is checked against your diet, allergies, and caps."}
                   </p>
                   <div className="mt-5 flex flex-wrap justify-center gap-2">
-                    {SUGGESTION_CHIPS.map((chip) => (
+                    {(suggestions?.chips?.length ? suggestions.chips : SUGGESTION_CHIPS).map((chip) => (
                       <button
                         key={chip}
                         type="button"
@@ -538,6 +577,10 @@ export default function ChatPage() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask Genie: 'something spicy under 300, no peanuts' or 'make it two'"
                 className="flex-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none"
+              />
+              <VoiceButton
+                disabled={streaming}
+                onTranscript={(t) => setInput((prev) => (prev ? `${prev} ${t}` : t))}
               />
               <button
                 type="submit"

@@ -141,6 +141,26 @@ export function revokeMcpToken(prefix: string): Promise<{ ok: boolean }> {
   });
 }
 
+export interface SuggestionPayload {
+  city: string;
+  meal_slot: string;
+  ist_hour: number;
+  weather: { temp_c: number | null; weather_code: number | null; condition: string } | null;
+  headline: string;
+  chips: string[];
+  sample_dishes: Array<{
+    dish_id: string;
+    name: string;
+    restaurant_name: string;
+    price: number;
+    eta_minutes: number;
+  }>;
+}
+
+export function getSuggestions(): Promise<SuggestionPayload> {
+  return apiFetch<SuggestionPayload>("/api/suggestions");
+}
+
 export function getCart(): Promise<CartView> {
   return apiFetch<CartView>("/api/cart");
 }
