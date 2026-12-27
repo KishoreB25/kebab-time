@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="197" height="20" role="img" aria-label="MCP: 2.4.1 Streamable HTTP">
+  <title>MCP: 2.4.1 Streamable HTTP</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="197" height="20" rx="3" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="54" height="20" fill="#555"/>
+    <rect x="54" width="143" height="20" fill="#E8590C"/>
+    <rect width="197" height="20" fill="url(#s)"/>
+  </g>
+  <g transform="translate(5 3) scale(0.875)"><circle cx="4" cy="8" r="1.7" fill="#fff"/><circle cx="12" cy="4.2" r="1.7" fill="#fff"/><circle cx="12" cy="11.8" r="1.7" fill="#fff"/><path d="M5.5 7.3l5-2.4M5.5 8.7l5 2.4" stroke="#fff" stroke-width="1.35" stroke-linecap="round"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
+    <text aria-hidden="true" x="350" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="240">MCP</text>
+    <text x="350" y="140" transform="scale(.1)" fill="#fff" textLength="240">MCP</text>
+    <text aria-hidden="true" x="1255" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="1290">2.4.1 Streamable HTTP</text>
+    <text x="1255" y="140" transform="scale(.1)" fill="#fff" textLength="1290">2.4.1 Streamable HTTP</text>
+  </g>
+</svg>

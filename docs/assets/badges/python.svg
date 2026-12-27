@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="20" role="img" aria-label="Python: 3.11+">
+  <title>Python: 3.11+</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="117" height="20" rx="3" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="69" height="20" fill="#555"/>
+    <rect x="69" width="48" height="20" fill="#3776AB"/>
+    <rect width="117" height="20" fill="url(#s)"/>
+  </g>
+  <g transform="translate(5 3) scale(0.875)"><path fill="#fff" d="M8 1.5c-2.6 0-2.5 1.1-2.5 1.1v1.2h2.6v.4H4.5S2.8 4 2.8 6.7s1.5 2.6 1.5 2.6h.9V8s-.1-1.5 1.5-1.5h2.5s1.4 0 1.4-1.4V2.9S10.8 1.5 8 1.5zm-1.4.8a.45.45 0 1 1 0 .9.45.45 0 0 1 0-.9z"/><path fill="#fff" fill-opacity=".82" d="M8 14.5c2.6 0 2.5-1.1 2.5-1.1v-1.2H7.9v-.4h3.6s1.7.2 1.7-2.5-1.5-2.6-1.5-2.6h-.9V8s.1 1.5-1.5 1.5H6.8s-1.4 0-1.4 1.4v2.2s-.2 1.4 2.6 1.4zm1.4-.8a.45.45 0 1 1 0-.9.45.45 0 0 1 0 .9z"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
+    <text aria-hidden="true" x="425" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="390">Python</text>
+    <text x="425" y="140" transform="scale(.1)" fill="#fff" textLength="390">Python</text>
+    <text aria-hidden="true" x="930" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="340">3.11+</text>
+    <text x="930" y="140" transform="scale(.1)" fill="#fff" textLength="340">3.11+</text>
+  </g>
+</svg>

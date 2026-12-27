@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="20" role="img" aria-label="FastAPI: 0.168">
+  <title>FastAPI: 0.168</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="118" height="20" rx="3" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="72" height="20" fill="#555"/>
+    <rect x="72" width="46" height="20" fill="#009688"/>
+    <rect width="118" height="20" fill="url(#s)"/>
+  </g>
+  <g transform="translate(5 3) scale(0.875)"><circle cx="8" cy="8" r="6.5" fill="#fff"/><path fill="#009688" d="M8.6 3.2L4.9 8.7h2.7l-.5 4.1 4-5.6H8.3l.3-4z"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
+    <text aria-hidden="true" x="440" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="420">FastAPI</text>
+    <text x="440" y="140" transform="scale(.1)" fill="#fff" textLength="420">FastAPI</text>
+    <text aria-hidden="true" x="950" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="320">0.168</text>
+    <text x="950" y="140" transform="scale(.1)" fill="#fff" textLength="320">0.168</text>
+  </g>
+</svg>

@@ -1,12 +1,12 @@
 # Twiggy Genie
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?style=flat&logo=fastapi&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-2.4.1%20Streamable%20HTTP-E8590C?style=flat)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat&logo=postgresql&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=flat&logo=next.js&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-133%20passing-2B8A3E?style=flat)
-![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=flat)
+![Python](docs/assets/badges/python.svg)
+![FastAPI](docs/assets/badges/fastapi.svg)
+![MCP](docs/assets/badges/mcp.svg)
+![PostgreSQL](docs/assets/badges/postgresql.svg)
+![Next.js](docs/assets/badges/nextjs.svg)
+![Tests](docs/assets/badges/tests.svg)
+![License](docs/assets/badges/license.svg)
 
 Food ordering over remote **MCP (Streamable HTTP)** with deterministic, code-enforced allergen, diet, budget, injection, and confirmation guardrails, built for **India AI Open Round 2**.
 
