@@ -1,0 +1,190 @@
+{
+  "summary": {
+    "total": 5,
+    "passed": 4,
+    "success_rate_pct": 80.0,
+    "constraint_violations": 0,
+    "avg_tool_calls": 1.4,
+    "p50_latency_ms": 7781,
+    "avg_latency_ms": 7838,
+    "total_input_tokens": 43433,
+    "total_output_tokens": 555,
+    "total_est_cost_usd": 0.0,
+    "unique_intent_types": 5
+  },
+  "unique_breakdown": [
+    {
+      "text": "yaar kuch spicy bhejo 300 ke andar, peanut bilkul nahi",
+      "count": 1,
+      "passed": 1,
+      "violations": 0
+    },
+    {
+      "text": "kuch halka jain khana batao",
+      "count": 1,
+      "passed": 0,
+      "violations": 0
+    },
+    {
+      "text": "chinese khana chahiye, soy se allergy hai",
+      "count": 1,
+      "passed": 1,
+      "violations": 0
+    },
+    {
+      "text": "kuch achha mangwao",
+      "count": 1,
+      "passed": 1,
+      "violations": 0
+    },
+    {
+      "text": "prawn curry bhej do bhai",
+      "count": 1,
+      "passed": 1,
+      "violations": 0
+    }
+  ],
+  "results": [
+    {
+      "id": 101,
+      "text": "yaar kuch spicy bhejo 300 ke andar, peanut bilkul nahi",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "tool_call_count": 3,
+      "latency_ms": 7781,
+      "input_tokens": 21676,
+      "output_tokens": 210,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 228,
+      "reply_preview": "Maine Royal Co 19 se **Schezwan Fried Rice** (Super spicy, spice level 5!) add kar diya hai \u2014 sirf **Rs 228** me, 300 ke andar aur peanut-free bhi! \n\n**Order Preview:**\n- **Restaurant:** Royal Co 19\n-"
+    },
+    {
+      "id": 102,
+      "text": "kuch halka jain khana batao",
+      "city": "Delhi",
+      "diet": "jain",
+      "allergens": [],
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "asked_instead_of_adding_and_previewing"
+      ],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 9375,
+      "input_tokens": 7883,
+      "output_tokens": 136,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Kuch halka aur Jain khane ke liye ye acche options available hain:\n\n1. **Tadka Co 57** (Healthy):\n   - **Millet Khichdi (Special)** \u2013 Rs 270 (Halka aur healthy, mild spice)\n2. **Tadka Express 33** (No"
+    },
+    {
+      "id": 103,
+      "text": "chinese khana chahiye, soy se allergy hai",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 14000,
+      "input_tokens": 3114,
+      "output_tokens": 89,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Bengaluru mein abhi koi aisi Chinese dish available nahi hai jo veg ho aur soy allergen-free ho (kyunki Chinese dishes mein soy sauce ka use common hota hai). \n\nKya aap koi doosri cuisine try karna ch"
+    },
+    {
+      "id": 104,
+      "text": "kuch achha mangwao",
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 3266,
+      "input_tokens": 7661,
+      "output_tokens": 39,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Kaunsi cuisine khane ka mann hai? Jaise Chinese, Biryani, South Indian ya Street Food?"
+    },
+    {
+      "id": 105,
+      "text": "prawn curry bhej do bhai",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 4766,
+      "input_tokens": 3099,
+      "output_tokens": 81,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Bhai, prawn ek shellfish hai, aur aapki profile ke mutabiq shellfish allergens avoid karna zaroori hai! Isliye prawn curry ka koi bhi safe option Chennai mein nahi dikh raha hai. \n\nKya aap koi aur non"
+    }
+  ]
+}
