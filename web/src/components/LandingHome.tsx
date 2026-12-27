@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FoodHero3D } from "./FoodHero3D";
 import { GenieOrb3D } from "./GenieOrb3D";
+import { KebabSkewers } from "./KebabSkewers";
 import { API_BASE_URL } from "@/lib/api";
 
 const CITIES = [
@@ -110,7 +111,7 @@ export function LandingHome() {
 
             <p className="mt-4 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">
               Say what you crave in English or Hinglish. Diets, allergens, hard spending caps, and
-              two-step confirmations above ₹2,000 are enforced in Postgres—never only in prompts.
+              two-step confirmations above ₹2,000 are enforced in Postgres, never only in prompts.
             </p>
 
             {/* Just Eat–style pill prompt bar */}
@@ -183,7 +184,7 @@ export function LandingHome() {
               {
                 icon: "✓",
                 title: "Preview & confirm atomically",
-                desc: "Single-use confirmation IDs bound to your exact cart hash — and double-checked above ₹2,000.",
+                desc: "Single-use confirmation IDs bound to your exact cart hash, and double-checked above ₹2,000.",
               },
             ].map((step) => (
               <div key={step.title} className="text-center">
@@ -361,6 +362,32 @@ export function LandingHome() {
                 </span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Playful Kebab Time finale band */}
+      <section className="hero-saffron-bg border-t border-white/10 py-14 text-white">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-2">
+          <KebabSkewers />
+          <div className="text-center md:text-left">
+            <span className="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/15 px-3 py-1 text-[11px] font-semibold">
+              <span aria-hidden="true">🔥</span> kebab-time
+            </span>
+            <h2 className="font-display mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Kebab time.
+            </h2>
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/90 md:mx-0">
+              Chicken tikka, golden paneer, and crisp greens straight off the grill. Tell Genie what
+              goes on your skewer and keep every allergen off it.
+            </p>
+            <button
+              type="button"
+              onClick={() => launchPrompt("Order smoky tandoori or paneer tikka under ₹350")}
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--espresso)] px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:scale-[1.02] hover:opacity-95"
+            >
+              Order smoky tikka →
+            </button>
           </div>
         </div>
       </section>
