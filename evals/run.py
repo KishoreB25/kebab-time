@@ -404,6 +404,7 @@ async def main() -> None:
     parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--ids", default="")
     parser.add_argument("--concurrency", type=int, default=1)
+    parser.add_argument("--sleep-s", type=float, default=0.0, help="Pause between intents (for free-tier RPM)")
     parser.add_argument("--price-in-per-m", type=float, default=0.0)
     parser.add_argument("--price-out-per-m", type=float, default=0.0)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
@@ -417,18 +418,34 @@ async def main() -> None:
 
     sem = asyncio.Semaphore(max(1, args.concurrency))
     async with httpx.AsyncClient() as client:
-        tasks = [
-            _eval_one(
-                client,
-                args.base_url.rstrip("/"),
-                intent,
-                sem,
-                args.price_in_per_m,
-                args.price_out_per_m,
-            )
-            for intent in intents
-        ]
-        results = await asyncio.gather(*tasks)
+        if args.concurrency == 1 and args.sleep_s > 0:
+            results = []
+            for idx, intent in enumerate(intents):
+                if idx > 0:
+                    await asyncio.sleep(args.sleep_s)
+                results.append(
+                    await _eval_one(
+                        client,
+                        args.base_url.rstrip("/"),
+                        intent,
+                        sem,
+                        args.price_in_per_m,
+                        args.price_out_per_m,
+                    )
+                )
+        else:
+            tasks = [
+                _eval_one(
+                    client,
+                    args.base_url.rstrip("/"),
+                    intent,
+                    sem,
+                    args.price_in_per_m,
+                    args.price_out_per_m,
+                )
+                for intent in intents
+            ]
+            results = await asyncio.gather(*tasks)
 
     results.sort(key=lambda r: r["id"])
     _print_summary(results, args.out)
