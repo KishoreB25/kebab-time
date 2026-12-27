@@ -332,7 +332,7 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
           {newToken && (
             <div className="rounded-[12px] border border-[#ffd43b] bg-[#fff9db] p-3 text-xs">
               <div className="font-semibold text-[#8a4b00]">
-                Copy now — shown once (stored only as SHA-256 hash):
+                Copy now, shown once (stored only as SHA-256 hash):
               </div>
               <div className="mt-2 flex items-center gap-2">
                 <code className="font-mono-code flex-1 truncate rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5 text-[11px]">

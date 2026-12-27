@@ -218,7 +218,7 @@ function LoginFormInner() {
         </h2>
         <p className="mt-2.5 max-w-sm text-center text-sm text-white/85">
           Allergens, diets, spending caps, and confirmation tokens live in Postgres and backend
-          services — never left to chance in a prompt.
+          services, never left to chance in a prompt.
         </p>
       </section>
     </main>

@@ -536,7 +536,7 @@ export default function ChatPage() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask Genie — e.g. 'something spicy under 300, no peanuts' or 'make it two'"
+                placeholder="Ask Genie: 'something spicy under 300, no peanuts' or 'make it two'"
                 className="flex-1 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--primary)] focus:outline-none"
               />
               <button
