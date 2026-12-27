@@ -175,6 +175,8 @@ async def run_agent_turn(
 
     prior_history = await _load_history(session, user_id, sid)
     await _save_message(session, user_id, sid, "user", {"text": user_message})
+    # Release DB connection immediately before slow LLM/MCP HTTP calls.
+    await session.commit()
 
     # Step 1: Strict whole-message confirmation path (ONLY when a valid preview is pending).
     if is_explicit_yes(user_message):

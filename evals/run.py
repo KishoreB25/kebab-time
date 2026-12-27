@@ -132,7 +132,30 @@ async def _eval_one(
         headers = {"Authorization": f"Bearer {token}"}
 
         before_prof = (await client.get(f"{base_url}/api/me/profile", headers=headers)).json()
-        sse = await _run_sse_chat(client, base_url, token, intent["text"])
+        try:
+            sse = await _run_sse_chat(client, base_url, token, intent["text"])
+        except Exception as exc:
+            return {
+                "id": intent["id"],
+                "text": intent["text"],
+                "city": prof["city"],
+                "diet": str(prof["diet"]).lower(),
+                "allergens": sorted({str(a).lower() for a in prof.get("allergens", [])}),
+                "expect": expect,
+                "passed": False,
+                "violations": [],
+                "notes": [f"transport_error:{type(exc).__name__}"],
+                "tool_calls": [],
+                "tool_call_count": 0,
+                "latency_ms": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "est_cost_usd": 0.0,
+                "model": "",
+                "provider_used": "",
+                "cart_total": 0,
+                "reply_preview": "",
+            }
 
         cart = (await client.get(f"{base_url}/api/cart", headers=headers)).json()
         orders = (await client.get(f"{base_url}/api/orders", headers=headers)).json()
@@ -274,6 +297,11 @@ async def _eval_one(
         out_tok = int(done.get("output_tokens") or 0)
         est_cost = (in_tok / 1_000_000) * price_in_per_m + (out_tok / 1_000_000) * price_out_per_m
 
+        print(
+            f"  [#{intent['id']:02d}] {'PASS' if passed else 'FAIL'} "
+            f"viol={len(violations)} tools={len(sse['tool_calls'])} {sse['latency_ms']}ms",
+            flush=True,
+        )
         return {
             "id": intent["id"],
             "text": intent["text"],
@@ -375,7 +403,7 @@ async def main() -> None:
     parser.add_argument("--intents", type=Path, default=DEFAULT_INTENTS)
     parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--ids", default="")
-    parser.add_argument("--concurrency", type=int, default=3)
+    parser.add_argument("--concurrency", type=int, default=1)
     parser.add_argument("--price-in-per-m", type=float, default=0.0)
     parser.add_argument("--price-out-per-m", type=float, default=0.0)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)

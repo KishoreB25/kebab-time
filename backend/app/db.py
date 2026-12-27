@@ -34,7 +34,14 @@ def make_engine(url: str | None = None, *, pool_pre_ping: bool = True) -> AsyncE
     if "-pooler" in db_url:
         # WHY: Neon PgBouncer transaction poolers break named server-side prepared statements.
         connect_args["prepare_threshold"] = None
-    return create_async_engine(db_url, pool_pre_ping=pool_pre_ping, connect_args=connect_args)
+    return create_async_engine(
+        db_url,
+        pool_pre_ping=pool_pre_ping,
+        pool_size=10,
+        max_overflow=20,
+        pool_timeout=15,
+        connect_args=connect_args,
+    )
 
 
 _engine: AsyncEngine | None = None
