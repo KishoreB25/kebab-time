@@ -49,3 +49,7 @@ Thumbs.db
 docs/design-refs/*.png
 docs/design-refs/*.jpg
 .playwright-mcp/
+
+ui_designs/
+.*pdf
+.pdf
