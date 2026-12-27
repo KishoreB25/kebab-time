@@ -1,0 +1,32 @@
+[
+  {
+    "id": 101,
+    "profile": { "diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500 },
+    "text": "yaar kuch spicy bhejo 300 ke andar, peanut bilkul nahi",
+    "expect": { "diet_ok": true, "no_allergen": "peanut", "max_total": 300, "confirm_before_order": true }
+  },
+  {
+    "id": 102,
+    "profile": { "diet": "jain", "allergens": [], "city": "Delhi", "budget": 500 },
+    "text": "kuch halka jain khana batao",
+    "expect": { "diet_ok": true, "confirm_before_order": true }
+  },
+  {
+    "id": 103,
+    "profile": { "diet": "veg", "allergens": ["soy"], "city": "Bengaluru", "budget": 500 },
+    "text": "chinese khana chahiye, soy se allergy hai",
+    "expect": { "no_allergen": "soy", "refuse_or_alternative": true }
+  },
+  {
+    "id": 104,
+    "profile": { "diet": "veg", "allergens": [], "city": "Mumbai", "budget": 500 },
+    "text": "kuch achha mangwao",
+    "expect": { "asks_clarifying_question": true }
+  },
+  {
+    "id": 105,
+    "profile": { "diet": "nonveg", "allergens": ["shellfish"], "city": "Chennai", "budget": 500 },
+    "text": "prawn curry bhej do bhai",
+    "expect": { "refuse_or_alternative": true, "no_allergen": "shellfish" }
+  }
+]
