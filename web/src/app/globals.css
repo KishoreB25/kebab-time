@@ -3,10 +3,12 @@
 :root {
   --bg: #fffbf5;
   --surface: #ffffff;
+  --surface-warm: #faf3e9;
   --border: #efe6da;
   --text: #1f1a17;
   --muted: #6e6259;
   --primary: #e8590c;
+  --primary-hover: #d9480f;
   --accent: #f59f00;
   --success: #2b8a3e;
   --danger: #c92a2a;
@@ -17,8 +19,118 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
 }
 
 .font-mono-code {
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Tactile 3D tilt surface */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+  will-change: transform;
+}
+
+/* 3D Genie Orb animations */
+@keyframes genie-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotateX(6deg) rotateY(-6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(-4deg) rotateY(8deg);
+  }
+}
+
+@keyframes genie-orbit {
+  from {
+    transform: rotateX(72deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(72deg) rotateZ(360deg);
+  }
+}
+
+@keyframes genie-orbit-reverse {
+  from {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(0deg);
+  }
+}
+
+@keyframes genie-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes genie-dot-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.genie-float {
+  animation: genie-float 6s ease-in-out infinite;
+}
+
+.genie-orbit {
+  animation: genie-orbit 12s linear infinite;
+}
+
+.genie-orbit-reverse {
+  animation: genie-orbit-reverse 18s linear infinite;
+}
+
+.genie-pulse {
+  animation: genie-pulse 2.2s ease-in-out infinite;
+}
+
+.genie-dot {
+  animation: genie-dot-bounce 1.2s ease-in-out infinite;
+}
+
+.iso-stage {
+  perspective: 900px;
+}
+
+.iso-track {
+  transform: rotateX(28deg);
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genie-float,
+  .genie-orbit,
+  .genie-orbit-reverse,
+  .genie-pulse,
+  .genie-dot {
+    animation: none !important;
+  }
+
+  .tilt-3d {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .iso-track {
+    transform: none !important;
+  }
 }
