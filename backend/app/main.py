@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.auth import router as auth_router
 from app.api.chat import router as chat_router
 from app.api.commerce import router as commerce_router
+from app.api.extras import router as extras_router
 from app.config import get_settings
 from app.mcp.server import build_transport_security, create_mcp_server
 
@@ -49,6 +50,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router)
     app.include_router(commerce_router)
     app.include_router(chat_router)
+    app.include_router(extras_router)
 
     app.state.mcp = mcp
     app.mount("/", mcp_app)
