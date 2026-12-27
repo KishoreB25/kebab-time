@@ -272,18 +272,23 @@ async def run_agent_turn(
                 final_text = resp.text or ""
                 break
 
+            assistant_tool_calls = []
+            for tc in resp.tool_calls:
+                entry: dict[str, Any] = {
+                    "id": tc.id,
+                    "type": "function",
+                    "function": {"name": tc.name, "arguments": tc.arguments_json},
+                }
+                if tc.extra_content:
+                    # Gemini 3.x requires thought_signature round-tripped in extra_content.
+                    entry["extra_content"] = tc.extra_content
+                assistant_tool_calls.append(entry)
+
             messages.append(
                 {
                     "role": "assistant",
-                    "content": resp.text or "",
-                    "tool_calls": [
-                        {
-                            "id": tc.id,
-                            "type": "function",
-                            "function": {"name": tc.name, "arguments": tc.arguments_json},
-                        }
-                        for tc in resp.tool_calls
-                    ],
+                    "content": resp.text or None,
+                    "tool_calls": assistant_tool_calls,
                 }
             )
 

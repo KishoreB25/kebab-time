@@ -26,6 +26,8 @@ class LLMToolCall:
     id: str
     name: str
     arguments_json: str
+    # Preserves provider metadata (e.g. Gemini 3.x extra_content.google.thought_signature).
+    extra_content: dict[str, Any] | None = None
 
 
 @dataclass
@@ -46,14 +48,17 @@ class LLMClientProtocol(Protocol):
 
 def _parse_openai_response(raw: Any, *, model: str, provider_used: str) -> LLMResponse:
     choice = raw.choices[0].message
-    tool_calls = [
-        LLMToolCall(
-            id=tc.id,
-            name=tc.function.name,
-            arguments_json=tc.function.arguments or "{}",
+    tool_calls = []
+    for tc in choice.tool_calls or []:
+        raw_tc = tc.model_dump(exclude_none=True) if hasattr(tc, "model_dump") else {}
+        tool_calls.append(
+            LLMToolCall(
+                id=tc.id,
+                name=tc.function.name,
+                arguments_json=tc.function.arguments or "{}",
+                extra_content=raw_tc.get("extra_content"),
+            )
         )
-        for tc in (choice.tool_calls or [])
-    ]
     usage = getattr(raw, "usage", None)
     return LLMResponse(
         text=choice.content or "",
