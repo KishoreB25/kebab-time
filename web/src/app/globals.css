@@ -7,6 +7,8 @@
   --border: #efe6da;
   --text: #1f1a17;
   --muted: #6e6259;
+  --espresso: #1b1410;
+  --saffron-bright: #f36f00;
   --primary: #e8590c;
   --primary-hover: #d9480f;
   --accent: #f59f00;
@@ -20,10 +22,20 @@ body {
   color: var(--text);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
 }
 
 .font-mono-code {
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.hero-saffron-bg {
+  background: radial-gradient(circle at 82% 28%, rgba(255, 204, 128, 0.35), transparent 42%),
+    linear-gradient(125deg, #f36f00 0%, #e8590c 52%, #a82d00 100%);
 }
 
 /* Tactile 3D tilt surface */
@@ -33,7 +45,6 @@ body {
   will-change: transform;
 }
 
-/* 3D Genie Orb animations */
 @keyframes genie-float {
   0%,
   100% {
@@ -41,6 +52,30 @@ body {
   }
   50% {
     transform: translateY(-10px) rotateX(-4deg) rotateY(8deg);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(4px) scaleX(0.95);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-18px) scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes chip-bob {
+  0%,
+  100% {
+    transform: translateZ(52px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(52px) translateY(-6px);
   }
 }
 
@@ -91,6 +126,14 @@ body {
   animation: genie-float 6s ease-in-out infinite;
 }
 
+.genie-steam {
+  animation: steam-rise 2.8s ease-in-out infinite;
+}
+
+.genie-chip-bob {
+  animation: chip-bob 4.5s ease-in-out infinite;
+}
+
 .genie-orbit {
   animation: genie-orbit 12s linear infinite;
 }
@@ -118,6 +161,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .genie-float,
+  .genie-steam,
+  .genie-chip-bob,
   .genie-orbit,
   .genie-orbit-reverse,
   .genie-pulse,
@@ -125,12 +170,9 @@ body {
     animation: none !important;
   }
 
-  .tilt-3d {
-    transition: none !important;
-    transform: none !important;
-  }
-
+  .tilt-3d,
   .iso-track {
+    transition: none !important;
     transform: none !important;
   }
 }
