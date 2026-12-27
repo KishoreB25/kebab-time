@@ -7,6 +7,7 @@ import { BlockedNotice } from "@/components/BlockedNotice";
 import { CartPanel } from "@/components/CartPanel";
 import { ConfirmationCard } from "@/components/ConfirmationCard";
 import { GenieOrb3D, type OrbState } from "@/components/GenieOrb3D";
+import { LandingHome } from "@/components/LandingHome";
 import { ToolTrace } from "@/components/ToolTrace";
 import {
   ApiError,
@@ -41,6 +42,8 @@ function uid(): string {
 
 export default function ChatPage() {
   const router = useRouter();
+  const [authReady, setAuthReady] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [cart, setCart] = useState<CartView | null>(null);
   const [latestOrder, setLatestOrder] = useState<OrderView | null>(null);
@@ -65,9 +68,12 @@ export default function ChatPage() {
 
   useEffect(() => {
     if (!getStoredToken()) {
-      router.replace("/login");
+      setSignedIn(false);
+      setAuthReady(true);
       return;
     }
+    setSignedIn(true);
+    setAuthReady(true);
     const storedSid = getStoredSessionId();
     if (storedSid) setSessionId(storedSid);
 
@@ -94,16 +100,22 @@ export default function ChatPage() {
             .filter((m) => m.text.length > 0);
           setMessages(restored);
         }
+
+        const pendingPrompt = window.sessionStorage.getItem("twiggy_pending_prompt");
+        if (pendingPrompt) {
+          window.sessionStorage.removeItem("twiggy_pending_prompt");
+          setInput(pendingPrompt);
+        }
       } catch (err) {
         if (err instanceof ApiError && err.status === 401) {
           setStoredToken(null);
-          router.replace("/login");
+          setSignedIn(false);
           return;
         }
         setBootError("Could not reach the Twiggy Genie API. Is the backend running?");
       }
     })();
-  }, [router]);
+  }, []);
 
   // Poll order status every 5 s while active
   useEffect(() => {
@@ -311,7 +323,23 @@ export default function ChatPage() {
   function handleSignOut() {
     setStoredToken(null);
     setStoredSessionId(null);
-    router.replace("/login");
+    setSignedIn(false);
+    setMessages([]);
+    setCart(null);
+    setProfile(null);
+    router.replace("/");
+  }
+
+  if (!authReady) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-sm text-[var(--muted)]">
+        Loading Twiggy Genie…
+      </div>
+    );
+  }
+
+  if (!signedIn) {
+    return <LandingHome />;
   }
 
   return (

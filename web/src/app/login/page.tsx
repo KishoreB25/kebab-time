@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { FoodHero3D } from "@/components/FoodHero3D";
 import { GenieOrb3D } from "@/components/GenieOrb3D";
 import { ApiError, login, setStoredToken, signup } from "@/lib/api";
 import type { City, Diet } from "@/lib/types";
@@ -9,8 +11,9 @@ import type { City, Diet } from "@/lib/types";
 const CITIES: City[] = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
 const DIETS: Diet[] = ["veg", "jain", "eggetarian", "nonveg"];
 
-export default function LoginPage() {
+function LoginFormInner() {
   const router = useRouter();
+  const params = useSearchParams();
   const [mode, setMode] = useState<"login" | "signup">("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,6 +21,16 @@ export default function LoginPage() {
   const [diet, setDiet] = useState<Diet>("veg");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const qMode = params.get("mode");
+    if (qMode === "login") setMode("login");
+    const qCity = params.get("city");
+    if (qCity && CITIES.includes(qCity as City)) {
+      setCity(qCity as City);
+      setMode("signup");
+    }
+  }, [params]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -50,13 +63,20 @@ export default function LoginPage() {
   return (
     <main className="grid min-h-screen grid-cols-1 bg-[var(--bg)] lg:grid-cols-2">
       {/* Left auth form */}
-      <section className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-16">
+      <section className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16">
         <div className="mx-auto w-full max-w-md">
+          <Link
+            href="/"
+            className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--text)]"
+          >
+            ← Back to home
+          </Link>
+
           <div className="flex items-center gap-3">
             <GenieOrb3D size="mini" state={loading ? "thinking" : "idle"} />
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-[var(--text)]">
-                Twiggy Genie
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--text)]">
+                Twiggy <span className="text-[var(--primary)]">Genie</span>
               </h1>
               <p className="text-xs text-[var(--muted)]">
                 Safe food ordering over remote MCP
@@ -64,16 +84,16 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="mt-8 inline-flex rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-1">
+          <div className="mt-8 inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-1 shadow-xs">
             <button
               type="button"
               onClick={() => {
                 setMode("signup");
                 setError(null);
               }}
-              className={`rounded-[8px] px-4 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-full px-5 py-1.5 text-xs font-semibold transition ${
                 mode === "signup"
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--espresso)] text-white"
                   : "text-[var(--muted)] hover:text-[var(--text)]"
               }`}
             >
@@ -85,9 +105,9 @@ export default function LoginPage() {
                 setMode("login");
                 setError(null);
               }}
-              className={`rounded-[8px] px-4 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-full px-5 py-1.5 text-xs font-semibold transition ${
                 mode === "login"
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--espresso)] text-white"
                   : "text-[var(--muted)] hover:text-[var(--text)]"
               }`}
             >
@@ -97,7 +117,7 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <label htmlFor="email" className="block text-xs font-medium text-[var(--text)]">
+              <label htmlFor="email" className="block text-xs font-semibold text-[var(--text)]">
                 Email
               </label>
               <input
@@ -112,7 +132,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-xs font-medium text-[var(--text)]">
+              <label htmlFor="password" className="block text-xs font-semibold text-[var(--text)]">
                 Password
               </label>
               <input
@@ -130,7 +150,7 @@ export default function LoginPage() {
             {mode === "signup" && (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="city" className="block text-xs font-medium text-[var(--text)]">
+                  <label htmlFor="city" className="block text-xs font-semibold text-[var(--text)]">
                     City
                   </label>
                   <select
@@ -147,7 +167,7 @@ export default function LoginPage() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="diet" className="block text-xs font-medium text-[var(--text)]">
+                  <label htmlFor="diet" className="block text-xs font-semibold text-[var(--text)]">
                     Diet
                   </label>
                   <select
@@ -178,7 +198,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-[12px] bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--primary-hover)] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+              className="w-full rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--primary-hover)] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
             >
               {loading
                 ? "Please wait…"
@@ -190,17 +210,31 @@ export default function LoginPage() {
         </div>
       </section>
 
-      {/* Right 3D editorial showcase */}
-      <section className="hidden flex-col items-center justify-center border-l border-[var(--border)] bg-gradient-to-br from-[#fff4e6] via-[#fffbf5] to-[#ffe8cc]/50 p-12 lg:flex">
-        <GenieOrb3D size="hero" state={loading ? "thinking" : "idle"} />
-        <h2 className="mt-12 max-w-sm text-center text-2xl font-bold tracking-tight text-[var(--text)]">
+      {/* Right bold saffron 3D food hero panel */}
+      <section className="hero-saffron-bg hidden flex-col items-center justify-center p-12 text-white lg:flex">
+        <FoodHero3D />
+        <h2 className="font-display mt-8 max-w-sm text-center text-2xl font-extrabold tracking-tight">
           Order from any AI assistant, safely every time.
         </h2>
-        <p className="mt-3 max-w-sm text-center text-sm text-[var(--muted)]">
-          Allergens, diets, spending caps, and confirmation tokens are enforced in Postgres &
-          backend services — never left to chance in a prompt.
+        <p className="mt-2.5 max-w-sm text-center text-sm text-white/85">
+          Allergens, diets, spending caps, and confirmation tokens live in Postgres and backend
+          services — never left to chance in a prompt.
         </p>
       </section>
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-sm text-[var(--muted)]">
+          Loading…
+        </main>
+      }
+    >
+      <LoginFormInner />
+    </Suspense>
   );
 }
