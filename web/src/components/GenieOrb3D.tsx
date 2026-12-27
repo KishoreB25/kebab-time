@@ -47,18 +47,37 @@ export function GenieOrb3D({
   if (size === "mini") {
     return (
       <span
-        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm"
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-sm ring-1 ring-black/5"
         style={{
           background: palette.core,
-          boxShadow: `0 4px 12px ${palette.glow}, inset -3px -4px 8px rgba(0,0,0,0.22)`,
+          boxShadow: `0 4px 12px ${palette.glow}, inset 0 -2px 5px rgba(0,0,0,0.2)`,
         }}
-        title={`Genie status: ${palette.label}`}
-        aria-label={`Genie status: ${palette.label}`}
+        title={`Twiggy Genie · ${palette.label}`}
+        aria-label={`Twiggy Genie status: ${palette.label}`}
       >
-        <span
+        {/* Pizza slice badge logo */}
+        <svg
           aria-hidden="true"
-          className="h-2.5 w-2.5 -translate-x-1 -translate-y-1 rounded-full bg-white/70 blur-[1px]"
-        />
+          viewBox="0 0 36 36"
+          className="h-6 w-6 drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)]"
+        >
+          <path
+            d="M8.5 11.5 C14.5 7, 21.5 7, 27.5 11.5 L18 29.5 Z"
+            fill="#ffe066"
+            stroke="#fffbf5"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M8.5 11.5 C14.5 6.8, 21.5 6.8, 27.5 11.5 L25.6 15.2 C20.8 11.3, 15.2 11.3, 10.4 15.2 Z"
+            fill="#d97706"
+          />
+          <circle cx="16" cy="17.5" r="1.8" fill="#e03131" />
+          <circle cx="20.8" cy="19.5" r="1.8" fill="#e03131" />
+          <circle cx="18" cy="24" r="1.4" fill="#e03131" />
+          <ellipse cx="19.4" cy="15.4" rx="2.1" ry="1.1" fill="#2b8a3e" transform="rotate(-18 19.4 15.4)" />
+          <rect x="14.2" y="20.2" width="2.6" height="2.6" rx="0.6" fill="#fff9db" transform="rotate(14 15.5 21.5)" />
+        </svg>
       </span>
     );
   }
