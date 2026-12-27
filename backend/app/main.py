@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.auth import router as auth_router
+from app.api.chat import router as chat_router
 from app.api.commerce import router as commerce_router
 from app.config import get_settings
 from app.mcp.server import build_transport_security, create_mcp_server
@@ -47,6 +48,7 @@ def create_app() -> FastAPI:
     # Register ALL /api and /health routes BEFORE mounting the MCP app at '/'.
     app.include_router(auth_router)
     app.include_router(commerce_router)
+    app.include_router(chat_router)
 
     app.state.mcp = mcp
     app.mount("/", mcp_app)
