@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Jost } from "next/font/google";
 import "./globals.css";
+
+const jost = Jost({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-display",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,9 +19,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Twiggy Genie — Safe Food Ordering over MCP",
+  title: "Twiggy Genie: Safe Food Ordering over MCP",
   description:
-    "Order food from any AI assistant or Twiggy's own chat with code-enforced allergen, diet, budget, and confirmation guardrails.",
+    "Order food from any AI assistant or Twiggy's own Genie chat with code-enforced allergen, diet, budget, and confirmation guardrails.",
 };
 
 export default function RootLayout({
@@ -24,7 +30,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${jost.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="min-h-screen antialiased">{children}</body>
     </html>
   );

@@ -14,7 +14,7 @@
 
 ## Files to Create / Modify
 - `backend/app/agent/__init__.py`
-- `backend/app/agent/llm.py` (OpenAI-compatible client, token usage extraction, exponential backoff retry on 429/5xx)
+- `backend/app/agent/llm.py` (OpenAI-compatible client, token usage extraction, exponential backoff retry on 429/5xx, automatic OpenRouter fallback via `FALLBACK_LLM_*` recording which model actually served the call)
 - `backend/app/agent/confirm.py` (pure strict whole-message yes-matcher for English + Hinglish)
 - `backend/app/agent/prompt.py` (system prompt builder injecting profile, optional context, safety rules, Hinglish mirroring)
 - `backend/app/agent/loop.py` (MCP client to our own `/mcp` with user bearer token, max 8 tool calls, `place_order` stripped & refused, SSE generator)

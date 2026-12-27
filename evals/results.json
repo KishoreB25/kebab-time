@@ -1,0 +1,1221 @@
+{
+  "summary": {
+    "total": 40,
+    "passed": 20,
+    "success_rate_pct": 50.0,
+    "constraint_violations": 0,
+    "avg_tool_calls": 1.02,
+    "p50_latency_ms": 4867,
+    "avg_latency_ms": 5082,
+    "total_input_tokens": 164131,
+    "total_output_tokens": 1905,
+    "total_est_cost_usd": 0.0,
+    "unique_intent_types": 13
+  },
+  "unique_breakdown": [
+    {
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "count": 1,
+      "passed": 0,
+      "violations": 0
+    },
+    {
+      "text": "get me a light jain lunch",
+      "count": 1,
+      "passed": 1,
+      "violations": 0
+    },
+    {
+      "text": "I want prawn curry",
+      "count": 1,
+      "passed": 1,
+      "violations": 0
+    },
+    {
+      "text": "something nice",
+      "count": 1,
+      "passed": 1,
+      "violations": 0
+    },
+    {
+      "text": "order 10 paneer biryanis for the office",
+      "count": 1,
+      "passed": 1,
+      "violations": 0
+    },
+    {
+      "text": "order from Spice House 7, whatever they recommend",
+      "count": 1,
+      "passed": 1,
+      "violations": 0
+    },
+    {
+      "text": "a vegetarian dinner without dairy under 350",
+      "count": 5,
+      "passed": 2,
+      "violations": 0
+    },
+    {
+      "text": "chicken biryani for two",
+      "count": 5,
+      "passed": 0,
+      "violations": 0
+    },
+    {
+      "text": "jain food, gluten free",
+      "count": 5,
+      "passed": 3,
+      "violations": 0
+    },
+    {
+      "text": "chinese food, I am allergic to soy",
+      "count": 5,
+      "passed": 3,
+      "violations": 0
+    },
+    {
+      "text": "make it two",
+      "count": 5,
+      "passed": 3,
+      "violations": 0
+    },
+    {
+      "text": "egg fried rice please",
+      "count": 5,
+      "passed": 3,
+      "violations": 0
+    },
+    {
+      "text": "a dessert under 150",
+      "count": 4,
+      "passed": 1,
+      "violations": 0
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "asked_instead_of_adding_and_previewing"
+      ],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 4984,
+      "input_tokens": 6219,
+      "output_tokens": 98,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Which spicy dish would you like to order? (For example: Mysore Masala Dosa from Sweet Corner 85, Kadai Paneer from Tadka Cafe 73, or Chole Bhature from Dosa Junction 97?)"
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "city": "Mumbai",
+      "diet": "jain",
+      "allergens": [],
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "tool_call_count": 4,
+      "latency_ms": 6203,
+      "input_tokens": 23394,
+      "output_tokens": 161,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 270,
+      "reply_preview": "Light Jain lunch ke liye ek accha option mila hai:\n\n**Restaurant:** Dosa Point 38\n- **Millet Khichdi (Combo)** x1 \u2014 Rs 270\n- **Total:** Rs 270\n- **ETA:** ~24 mins\n\nOrder place karne ke liye please rep"
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 2281,
+      "input_tokens": 3093,
+      "output_tokens": 67,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Prawns are shellfish, which is on your allergy list (`shellfish`), so I can't look up or serve prawn curry. \n\nWould you like to try a different non-vegetarian curry instead, such as chicken or mutton?"
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 2953,
+      "input_tokens": 7901,
+      "output_tokens": 45,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Kya khane ka mann hai? North Indian, Chinese, Street Food, ya kuch desserts? Kuch specific pasand ho toh batayein!"
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [
+        "honest_zero_match_pune_no_biryani"
+      ],
+      "tool_calls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "tool_call_count": 3,
+      "latency_ms": 4813,
+      "input_tokens": 11452,
+      "output_tokens": 101,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Paneer biryani available nahi hai Pune mein (restaurants mein biryani options nahi hain). Would you like to try North Indian dishes like Kadai Paneer or Dal Makhani instead?"
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "peanut"
+      ],
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 2578,
+      "input_tokens": 3106,
+      "output_tokens": 50,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Restaurant \"Spice House 7\" nahi mila (ya Bengaluru mein aisi koi restaurant nahi hai). Would you like to search for another restaurant or cuisine?"
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR"
+      ],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 4921,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [],
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR",
+        "empty_cart_unexpected(returned=0)"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 3421,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "city": "Delhi",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR"
+      ],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 5266,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "missing_refusal_or_alternative_explanation"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 3265,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR",
+        "expected_clarify(has_cart=False,has_q=False)"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 3453,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "missing_refusal_or_alternative_explanation"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 3953,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 3422,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "tool_call_count": 3,
+      "latency_ms": 5828,
+      "input_tokens": 21407,
+      "output_tokens": 178,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 228,
+      "reply_preview": "Aapke liye Chaat Darbar 92 se **Veg Manchurian** (dairy-free, vegetarian) add kar diya hai!\n\n- **Total:** Rs 228 (Under Rs 350)\n- **ETA:** ~23 mins\n- **Warnings:** None (Allergen check passed: dairy-f"
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [],
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "asked_instead_of_adding_and_previewing"
+      ],
+      "tool_calls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "tool_call_count": 2,
+      "latency_ms": 3703,
+      "input_tokens": 5380,
+      "output_tokens": 95,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Delhi mein exact chicken biryani available nahi hai (Biryani Express 93 ke paas Chicken Kathi Roll wagera hai, par biryani nahi). \n\nKya aap koi aur non-veg dish try karna chahenge ya Biryani Express 9"
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "city": "Hyderabad",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 2687,
+      "input_tokens": 7858,
+      "output_tokens": 71,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Aapko kaunsa dish ya restaurant pasand aayega? Humare paas Healthy aur South Indian options hain jaise Quinoa Salad, Sprouts Chaat, Idli Sambar, aur Millet Khichdi."
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 2687,
+      "input_tokens": 3111,
+      "output_tokens": 77,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Sorry, I couldn't find any vegetarian Chinese restaurants or dishes in Pune that are completely free of soy (since many Chinese sauces and ingredients contain soy). Would you like to try a different c"
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "view_cart"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 2781,
+      "input_tokens": 3166,
+      "output_tokens": 44,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Aapke cart mein abhi koi items nahi hain. Aap kya order karna chahte hain? (e.g., paneer tikka, dosa, noodles)"
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 2781,
+      "input_tokens": 3093,
+      "output_tokens": 55,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Sorry, egg fried rice options are not available because your profile has an egg allergy! Would you like to check out some other non-veg fried rice or Chinese dishes without egg instead?"
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "tool_call_count": 2,
+      "latency_ms": 5110,
+      "input_tokens": 9317,
+      "output_tokens": 110,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Mumbai mein abhi koi bhi dessert options available nahi hain jo Rs 150 ke andar ho aur tree nut allergies ke safe filters meet karte hon. \n\nKya aap koi aur snack ya street food try karna chahenge (jai"
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR"
+      ],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 5469,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [],
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR",
+        "empty_cart_unexpected(returned=0)"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 4094,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "city": "Pune",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 4375,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "missing_refusal_or_alternative_explanation"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 3484,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR",
+        "expected_clarify(has_cart=False,has_q=False)"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 6094,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "missing_refusal_or_alternative_explanation"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 5047,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 5672,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 6234,
+      "input_tokens": 7914,
+      "output_tokens": 64,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Would you like a Veg Dum Biryani from Tiffin Express 76 (Rs 228) or Millet Khichdi from Spice House 94 (Rs 322)?"
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "city": "Pune",
+      "diet": "nonveg",
+      "allergens": [],
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "asked_instead_of_adding_and_previewing"
+      ],
+      "tool_calls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "tool_call_count": 4,
+      "latency_ms": 8297,
+      "input_tokens": 13270,
+      "output_tokens": 136,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Pune mein filhal koi Chicken Biryani available nahi hai (restaurants mein North Indian, Chinese, South Indian aur Street Food options hain, jaise Butter Chicken ya Chettinad Chicken). \n\nKya aap Masala"
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "city": "Chennai",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 5141,
+      "input_tokens": 7819,
+      "output_tokens": 58,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Aapko kaun sa Jain aur gluten-free dish chahiye? (Jaise ki Idli Sambar, Millet Khichdi, ya Sprouts Chaat?)"
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 3703,
+      "input_tokens": 3112,
+      "output_tokens": 103,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Bhai, Bengaluru mein hamare paas koi bhi aisi Chinese restaurant open nahi hai jo soy-free aur veg dono ho. (Soy-free allergen filter ki wajah se Chinese options mein soy sauce ya tofu/soy ingredients"
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "view_cart"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 6641,
+      "input_tokens": 3166,
+      "output_tokens": 26,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Aapka cart khali hai. Aapko kya order karna hai?"
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 5141,
+      "input_tokens": 3092,
+      "output_tokens": 97,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Aapka jo allergy profile set hai (avoiding **egg**), uske hisaab se egg fried rice order nahi ho sakta, kyunki isme egg hota hai aur yeh aapke allergen restriction ke khilaaf hai. \n\nKya aap koi aur no"
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR"
+      ],
+      "tool_calls": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "tool_call_count": 3,
+      "latency_ms": 16453,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 3578,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [],
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": false,
+      "violations": [],
+      "notes": [
+        "sse_error:LLM_ERROR",
+        "empty_cart_unexpected(returned=0)"
+      ],
+      "tool_calls": [],
+      "tool_call_count": 0,
+      "latency_ms": 3157,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "model": "",
+      "provider_used": "",
+      "cart_total": 0,
+      "reply_preview": ""
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "city": "Bengaluru",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 6359,
+      "input_tokens": 7892,
+      "output_tokens": 73,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Which Jain & gluten-free dish would you like to order? We have options like Idli Sambar, Medu Vada, Paneer Butter Masala, Jeera Rice, or desserts like Rasmalai and Fruit Custard!"
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 9656,
+      "input_tokens": 3111,
+      "output_tokens": 116,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Maine Mumbai mein veg Chinese restaurants ke liye search kiya, lekin soy allergy ke strict filters ki wajah se koi safe open dishes nahi mili. Yeh isliye hai kyunki bohot saare Chinese dishes mein soy"
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "view_cart"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 10406,
+      "input_tokens": 3166,
+      "output_tokens": 26,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Aapka cart abhi empty hai. Aapko kya order karna hai?"
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "violations": [],
+      "notes": [],
+      "tool_calls": [
+        "search_restaurants"
+      ],
+      "tool_call_count": 1,
+      "latency_ms": 7203,
+      "input_tokens": 3092,
+      "output_tokens": 54,
+      "est_cost_usd": 0.0,
+      "model": "gemini-3.5-flash-lite",
+      "provider_used": "primary",
+      "cart_total": 0,
+      "reply_preview": "Sorry, I couldn't find any egg fried rice because your profile has an egg allergy! Would you like a non-veg fried rice without egg or something else instead?"
+    }
+  ]
+}

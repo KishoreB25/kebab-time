@@ -18,9 +18,26 @@ class Settings(BaseSettings):
 
     llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     llm_api_key: str = ""
-    llm_model: str = "gemini-2.5-flash"
+    llm_model: str = "gemini-3.5-flash-lite"
     llm_price_in_per_m: float = 0.0
     llm_price_out_per_m: float = 0.0
+
+    # Optional automatic fallback (e.g. OpenRouter when primary Gemini returns 429/5xx)
+    fallback_llm_base_url: str = "https://openrouter.ai/api/v1"
+    fallback_llm_api_key: str = ""
+    fallback_llm_model: str = "deepseek/deepseek-v4.1-flash"
+    fallback_llm_price_in_per_m: float = 0.0
+    fallback_llm_price_out_per_m: float = 0.0
+
+    @property
+    def fallback_llm_enabled(self) -> bool:
+        key = self.fallback_llm_api_key.strip()
+        return bool(
+            key
+            and not key.startswith("replace-")
+            and self.fallback_llm_base_url.strip()
+            and self.fallback_llm_model.strip()
+        )
 
     confirm_ttl_seconds: int = 300
     sim_step_seconds: int = 30
