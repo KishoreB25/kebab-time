@@ -8,6 +8,7 @@ from app.auth import require_user
 from app.db import get_session
 from app.services.cart import CartView, get_cart
 from app.services.errors import ServiceError
+from app.services.orders import OrderView, list_orders, track_order
 from app.services.search import MenuResult, SearchResult, get_menu, search_restaurants
 
 router = APIRouter(prefix="/api", tags=["commerce"])
@@ -71,5 +72,25 @@ async def read_cart(
 ):
     try:
         return await get_cart(session, user_id)
+    except ServiceError as exc:
+        return _error_response(exc)
+
+
+@router.get("/orders", response_model=list[OrderView])
+async def read_orders(
+    user_id: UUID = Depends(require_user),
+    session: AsyncSession = Depends(get_session),
+):
+    return await list_orders(session, user_id)
+
+
+@router.get("/orders/{order_id}", response_model=OrderView)
+async def read_order(
+    order_id: UUID,
+    user_id: UUID = Depends(require_user),
+    session: AsyncSession = Depends(get_session),
+):
+    try:
+        return await track_order(session, user_id, order_id)
     except ServiceError as exc:
         return _error_response(exc)
