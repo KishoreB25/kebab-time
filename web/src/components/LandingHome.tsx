@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { FoodHero3D } from "./FoodHero3D";
 import { GenieOrb3D } from "./GenieOrb3D";
 import { KebabSkewers } from "./KebabSkewers";
+import { SmoothScroll } from "./SmoothScroll";
 import { API_BASE_URL } from "@/lib/api";
 
 const CITIES = [
@@ -57,6 +58,7 @@ export function LandingHome() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      <SmoothScroll />
       {/* Sticky header (Uber Eats clean pill style) */}
       <header className="sticky top-0 z-30 border-b border-[var(--border)]/80 bg-[var(--surface)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
