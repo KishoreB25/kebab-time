@@ -31,6 +31,7 @@ export interface AuthResponse {
   token: string;
   expires_at: string;
   profile: Profile;
+  is_new_user?: boolean;
 }
 
 export interface McpTokenCreated {

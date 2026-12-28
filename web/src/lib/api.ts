@@ -116,6 +116,18 @@ export function login(email: string, password: string): Promise<AuthResponse> {
   );
 }
 
+export function googleLogin(payload: {
+  credential: string;
+  city: string;
+  diet: string;
+}): Promise<AuthResponse> {
+  return apiFetch<AuthResponse>(
+    "/api/auth/google",
+    { method: "POST", body: JSON.stringify(payload) },
+    { auth: false }
+  );
+}
+
 export function getProfile(): Promise<Profile> {
   return apiFetch<Profile>("/api/me/profile");
 }

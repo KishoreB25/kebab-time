@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FoodHero3D } from "@/components/FoodHero3D";
 import { GenieOrb3D } from "@/components/GenieOrb3D";
+import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { ApiError, login, setStoredToken, signup } from "@/lib/api";
 import type { City, Diet } from "@/lib/types";
 
@@ -115,7 +116,31 @@ function LoginFormInner() {
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <div className="mt-6">
+            <GoogleSignInButton
+              mode={mode}
+              city={city}
+              diet={diet}
+              disabled={loading}
+              onBusyChange={setLoading}
+              onError={(msg) => setError(msg)}
+              onSuccess={(res) => {
+                setError(null);
+                setStoredToken(res.token);
+                router.push(res.is_new_user ? "/onboarding" : "/");
+              }}
+            />
+          </div>
+
+          <div className="my-5 flex items-center gap-3">
+            <span className="h-px flex-1 bg-[var(--border)]" />
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">
+              or continue with email
+            </span>
+            <span className="h-px flex-1 bg-[var(--border)]" />
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="email" className="block text-xs font-semibold text-[var(--text)]">
                 Email
