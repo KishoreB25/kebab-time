@@ -50,6 +50,13 @@ class LoginRequest(StrictModel):
     password: str = Field(min_length=1, max_length=128)
 
 
+class GoogleAuthRequest(StrictModel):
+    # WHY: Never accept email or user_id from the client; derive identity strictly from verified Google ID token.
+    credential: str = Field(min_length=20, max_length=4096)
+    city: City = City.Bengaluru
+    diet: Diet = Diet.veg
+
+
 class ProfileResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -76,6 +83,7 @@ class AuthResponse(BaseModel):
     token: str
     expires_at: datetime
     profile: ProfileResponse
+    is_new_user: bool = False
 
 
 class McpTokenCreatedResponse(BaseModel):

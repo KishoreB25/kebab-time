@@ -44,6 +44,12 @@ class Settings(BaseSettings):
     travel_kmph: float = 25.0
     weather_enabled: bool = True
     eval_token_rate_limit_per_min: int = 120
+    google_client_id: str = ""
+
+    @property
+    def google_auth_enabled(self) -> bool:
+        cid = self.google_client_id.strip()
+        return bool(cid and not cid.startswith("replace-"))
 
     @property
     def allowed_origins(self) -> list[str]:

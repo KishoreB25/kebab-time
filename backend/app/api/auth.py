@@ -21,6 +21,7 @@ from app.schemas import (
     AuthResponse,
     EvalTokenRequest,
     EvalTokenResponse,
+    GoogleAuthRequest,
     LoginRequest,
     McpTokenCreatedResponse,
     McpTokenSummary,
@@ -29,6 +30,7 @@ from app.schemas import (
     SignupRequest,
 )
 from app.services.eta import city_center
+from app.services.google_auth import GoogleTokenError, verify_google_id_token
 
 router = APIRouter(prefix="/api", tags=["auth"])
 
@@ -133,6 +135,82 @@ async def login(
         token=raw_token,
         expires_at=expires_at,
         profile=ProfileResponse.model_validate(profile),
+    )
+
+
+@router.post("/auth/google", response_model=AuthResponse)
+async def google_login(
+    body: GoogleAuthRequest,
+    session: AsyncSession = Depends(get_session),
+) -> AuthResponse:
+    settings = get_settings()
+    if not settings.google_auth_enabled:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Google sign-in is not configured",
+        )
+
+    try:
+        claims = await verify_google_id_token(
+            body.credential, settings.google_client_id.strip()
+        )
+    except GoogleTokenError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=str(exc),
+        ) from None
+
+    email = _normalize_email(str(claims["email"]))
+    user = await session.scalar(select(User).where(User.email == email))
+    is_new_user = False
+
+    if user is None:
+        lat, lng = await city_center(session, body.city.value)
+        user_id = uuid4()
+        user = User(
+            id=user_id,
+            email=email,
+            # WHY: Google-authenticated accounts have no local password; password_hash stays NULL.
+            password_hash=None,
+            is_eval=False,
+        )
+        profile = Profile(
+            user_id=user_id,
+            diet=body.diet.value,
+            allergens=[],
+            budget=500,
+            city=body.city.value,
+            address=None,
+            lat=lat,
+            lng=lng,
+        )
+        session.add(user)
+        try:
+            await session.flush()
+            session.add(profile)
+            await session.flush()
+            is_new_user = True
+        except IntegrityError as exc:
+            await session.rollback()
+            if getattr(exc.orig, "sqlstate", None) != "23505":
+                raise
+            user = await session.scalar(select(User).where(User.email == email))
+            if user is None:
+                raise
+            profile = await session.get(Profile, user.id)
+    else:
+        profile = await session.get(Profile, user.id)
+
+    if profile is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Profile not found")
+
+    raw_token, _, expires_at = await issue_token(session, user.id, "session")
+    await session.commit()
+    return AuthResponse(
+        token=raw_token,
+        expires_at=expires_at,
+        profile=ProfileResponse.model_validate(profile),
+        is_new_user=is_new_user,
     )
 
 
