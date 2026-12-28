@@ -6,6 +6,8 @@
 ![PostgreSQL](docs/assets/badges/postgresql.svg)
 ![Next.js](docs/assets/badges/nextjs.svg)
 ![Tests](docs/assets/badges/tests.svg)
+[![Vercel](docs/assets/badges/vercel.svg)](https://kebab-time-eight.vercel.app)
+[![Render](docs/assets/badges/render.svg)](https://kebab-time.onrender.com/health)
 ![License](docs/assets/badges/license.svg)
 
 Food ordering over remote **MCP (Streamable HTTP)** with deterministic, code-enforced allergen, diet, budget, injection, and confirmation guardrails, built for **India AI Open Round 2**.
