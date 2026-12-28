@@ -222,9 +222,10 @@ On Linux / Docker: `uvicorn app.main:app --host 0.0.0.0 --port 8000` works direc
 
 ## Live Deployment Checklist
 1. **Neon Postgres:** run `alembic upgrade head` and `python -m scripts.seed` against `DATABASE_URL_UNPOOLED`.
-2. **Backend (Render / Railway):** Docker build context = **repo root**, Dockerfile path = `backend/Dockerfile`. Set `DATABASE_URL`, `PUBLIC_BASE_URL`, `WEB_ORIGIN`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, and optional `FALLBACK_LLM_*`.
-3. **Frontend (Vercel):** Root Directory = `web`, set `NEXT_PUBLIC_API_BASE_URL` to your deployed backend URL.
-4. **Verify:** hit `/health`, `POST /api/eval/token`, connect MCP Inspector to `<API_URL>/mcp`, and flip the GitHub repo to **Public** before submitting.
+2. **Backend (Render / Railway):** Docker build context = **repo root**, Dockerfile path = `backend/Dockerfile`. Set `DATABASE_URL`, `PUBLIC_BASE_URL`, `WEB_ORIGIN`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, optional `FALLBACK_LLM_*`, and optional `GOOGLE_CLIENT_ID` (for Sign in with Google).
+3. **Frontend (Vercel):** Root Directory = `web`, set `NEXT_PUBLIC_API_BASE_URL` (Type: `Config`) to your deployed backend URL, and optional `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (Type: `Config`, same Web Client ID as Render `GOOGLE_CLIENT_ID`).
+4. **Google Sign-In (optional):** In Google Cloud Console → Credentials → OAuth 2.0 Client ID (Web application), add `http://localhost:3000` and `https://kebab-time-eight.vercel.app` to Authorized JavaScript origins.
+5. **Verify:** hit `/health`, `POST /api/eval/token`, connect MCP Inspector to `<API_URL>/mcp`, and flip the GitHub repo to **Public** before submitting.
 
 ---
 
