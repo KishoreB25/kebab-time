@@ -105,89 +105,135 @@ export function FoodHero3D() {
             />
           </svg>
 
-          {/* Pizza slice logo artwork (matches GenieOrb3D & icon.svg) */}
+          {/* Full round pizza artwork filling the 3D ceramic plate */}
           <svg
             aria-hidden="true"
             viewBox="0 0 180 180"
-            className="h-[88%] w-[88%] drop-shadow-[0_12px_18px_rgba(66,18,0,0.45)]"
+            className="h-[96%] w-[96%] drop-shadow-[0_10px_18px_rgba(66,18,0,0.45)]"
           >
-            {/* Melted cheese triangle slice */}
-            <path
-              d="M38 56 C68 30, 112 30, 142 56 L90 150 Z"
-              fill="#ffe066"
+            <defs>
+              <radialGradient id="hero-pizza-crust" cx="38%" cy="32%" r="72%">
+                <stop offset="0%" stopColor="#f59f00" />
+                <stop offset="68%" stopColor="#d97706" />
+                <stop offset="100%" stopColor="#9c4200" />
+              </radialGradient>
+              <radialGradient id="hero-pizza-cheese" cx="40%" cy="34%" r="70%">
+                <stop offset="0%" stopColor="#fff3bf" />
+                <stop offset="55%" stopColor="#ffe066" />
+                <stop offset="100%" stopColor="#f59f00" />
+              </radialGradient>
+            </defs>
+
+            {/* Outer toasted golden crust */}
+            <circle
+              cx="90"
+              cy="90"
+              r="78"
+              fill="url(#hero-pizza-crust)"
               stroke="#fffbf5"
-              strokeWidth="6.5"
-              strokeLinejoin="round"
+              strokeWidth="3.5"
             />
-            {/* Subtle cheese melt shading */}
+            {/* Soft top-left crust sheen */}
             <path
-              d="M52 72 C74 58, 106 58, 128 72 L90 140 Z"
-              fill="#ffd43b"
-              opacity="0.55"
-            />
-            {/* Toasted golden crust */}
-            <path
-              d="M36 57 C67 28, 113 28, 144 57 L134 75 C107 52, 73 52, 46 75 Z"
-              fill="#d97706"
-              stroke="#fffbf5"
-              strokeWidth="3.2"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M46 53 C71 34, 109 34, 134 53"
+              d="M32 62 A68 68 0 0 1 118 28"
               fill="none"
               stroke="#ffec99"
-              strokeWidth="3"
+              strokeWidth="4"
               strokeLinecap="round"
-              opacity="0.72"
+              opacity="0.55"
             />
+            {/* Toasted wood-fired crust blisters */}
+            <circle cx="48" cy="40" r="3" fill="#7c2d12" opacity="0.45" />
+            <circle cx="122" cy="30" r="3.4" fill="#7c2d12" opacity="0.4" />
+            <circle cx="154" cy="74" r="2.8" fill="#7c2d12" opacity="0.42" />
+            <circle cx="144" cy="134" r="3.2" fill="#7c2d12" opacity="0.45" />
+            <circle cx="86" cy="160" r="3" fill="#7c2d12" opacity="0.42" />
+            <circle cx="30" cy="126" r="2.8" fill="#7c2d12" opacity="0.42" />
+            <circle cx="22" cy="76" r="2.6" fill="#7c2d12" opacity="0.38" />
+
+            {/* Rich tomato sauce rim */}
+            <circle cx="90" cy="90" r="64" fill="#c92a2a" />
+
+            {/* Melted mozzarella cheese base */}
+            <circle cx="90" cy="90" r="60" fill="url(#hero-pizza-cheese)" />
+
+            {/* 8-slice cut lines */}
+            <g stroke="#d97706" strokeWidth="1.9" opacity="0.48">
+              <line x1="90" y1="30" x2="90" y2="150" />
+              <line x1="30" y1="90" x2="150" y2="90" />
+              <line x1="47.6" y1="47.6" x2="132.4" y2="132.4" />
+              <line x1="132.4" y1="47.6" x2="47.6" y2="132.4" />
+            </g>
+
             {/* Tomato / pepperoni toppings */}
-            <circle cx="77" cy="86" r="10.5" fill="#e03131" />
-            <circle cx="73.5" cy="82.5" r="2.6" fill="#ffa8a8" opacity="0.65" />
-            <circle cx="107" cy="96" r="10" fill="#e03131" />
-            <circle cx="103.8" cy="92.8" r="2.4" fill="#ffa8a8" opacity="0.65" />
-            <circle cx="90" cy="121" r="8" fill="#e03131" />
-            <circle cx="87.5" cy="118.5" r="2" fill="#ffa8a8" opacity="0.65" />
-            {/* Fresh basil leaves */}
-            <ellipse
-              cx="96"
-              cy="75"
-              rx="10.5"
-              ry="5.5"
-              fill="#2b8a3e"
-              transform="rotate(-18 96 75)"
-            />
-            <ellipse
-              cx="74"
-              cy="112"
-              rx="7.5"
-              ry="4"
-              fill="#37b24d"
-              transform="rotate(24 74 112)"
-            />
-            {/* Paneer cubes */}
-            <rect
-              x="66"
-              y="98"
-              width="13"
-              height="13"
-              rx="3"
-              fill="#fff9db"
-              stroke="#f59f00"
-              strokeWidth="1.4"
-              transform="rotate(14 72.5 104.5)"
-            />
-            <rect
-              x="98"
-              y="107"
-              width="10.5"
-              height="10.5"
-              rx="2.6"
-              fill="#fff9db"
-              stroke="#f59f00"
-              strokeWidth="1.2"
-              transform="rotate(-16 103.2 112.2)"
-            />
+            {[
+              [90, 50, 8.5],
+              [122, 62, 8.2],
+              [130, 96, 8.2],
+              [114, 126, 8.5],
+              [80, 132, 8],
+              [52, 114, 8.4],
+              [50, 78, 8.2],
+              [66, 56, 7.6],
+              [92, 84, 7.8],
+            ].map(([cx, cy, r], i) => (
+              <g key={i}>
+                <circle cx={cx} cy={cy} r={r} fill="#e03131" />
+                <circle cx={cx - 2.6} cy={cy - 2.6} r={r * 0.25} fill="#ffa8a8" opacity="0.65" />
+              </g>
+            ))}
+
+            {/* Roasted golden paneer cubes */}
+            {[
+              [78, 66, 14],
+              [106, 70, -18],
+              [112, 102, 22],
+              [88, 110, -12],
+              [66, 94, 18],
+              [64, 122, -24],
+            ].map(([x, y, rot], i) => (
+              <rect
+                key={i}
+                x={x - 5.5}
+                y={y - 5.5}
+                width="11"
+                height="11"
+                rx="2.6"
+                fill="#fff9db"
+                stroke="#f59f00"
+                strokeWidth="1.2"
+                transform={`rotate(${rot} ${x} ${y})`}
+              />
+            ))}
+
+            {/* Fresh green basil leaves */}
+            {[
+              [104, 48, -22, "#2b8a3e"],
+              [134, 78, 32, "#37b24d"],
+              [128, 112, -16, "#2b8a3e"],
+              [98, 134, 20, "#37b24d"],
+              [56, 100, -28, "#2b8a3e"],
+              [58, 66, 26, "#37b24d"],
+              [80, 92, -14, "#2b8a3e"],
+              [104, 88, 22, "#37b24d"],
+            ].map(([cx, cy, rot, fill], i) => (
+              <ellipse
+                key={i}
+                cx={cx as number}
+                cy={cy as number}
+                rx="7.5"
+                ry="3.9"
+                fill={fill as string}
+                transform={`rotate(${rot} ${cx} ${cy})`}
+              />
+            ))}
+
+            {/* Tiny herb / chili speckles */}
+            <circle cx="96" cy="64" r="1.6" fill="#2b8a3e" opacity="0.85" />
+            <circle cx="118" cy="84" r="1.5" fill="#c92a2a" opacity="0.75" />
+            <circle cx="72" cy="110" r="1.6" fill="#2b8a3e" opacity="0.85" />
+            <circle cx="90" cy="120" r="1.4" fill="#fff9db" opacity="0.9" />
+            <circle cx="62" cy="82" r="1.5" fill="#c92a2a" opacity="0.7" />
           </svg>
         </div>
 
