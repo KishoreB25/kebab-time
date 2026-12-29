@@ -64,60 +64,130 @@ export function FoodHero3D() {
             transform: "translateZ(26px)",
           }}
         >
-          {/* Rising steam wisps */}
-          <div aria-hidden="true" className="pointer-events-none absolute -top-9 flex gap-3">
-            <span className="genie-steam h-8 w-1.5 rounded-full bg-white/55 blur-[2px]" />
-            <span
-              className="genie-steam h-10 w-2 rounded-full bg-white/60 blur-[2px]"
+          {/* Smoky white flame-like steam wisps matching KebabSkewers */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 48"
+            className="pointer-events-none absolute -top-11 left-1/2 h-12 w-28 -translate-x-1/2 overflow-visible"
+          >
+            <path
+              d="M34 44c-6-11 7-18 1-30"
+              stroke="rgba(255,248,238,0.62)"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              fill="none"
+              className="genie-steam"
+            />
+            <path
+              d="M60 40c-7-12 7-20 1-34"
+              stroke="rgba(255,252,245,0.8)"
+              strokeWidth="3.8"
+              strokeLinecap="round"
+              fill="none"
+              className="genie-steam"
               style={{ animationDelay: "0.7s" }}
             />
-            <span
-              className="genie-steam h-7 w-1.5 rounded-full bg-white/45 blur-[2px]"
+            <path
+              d="M86 44c-5-10 7-18 2-29"
+              stroke="rgba(255,248,238,0.58)"
+              strokeWidth="3"
+              strokeLinecap="round"
+              fill="none"
+              className="genie-steam"
               style={{ animationDelay: "1.4s" }}
             />
-          </div>
+            {/* Tiny smoky white flame curl centered above the slice */}
+            <path
+              d="M60 46c-5.5 0-8-4.5-6.2-9.2 1-2.5 3.4-4.2 3.8-7.3 2.5 1.9 4.5 4.4 5.4 6.6 1-1.3 1.4-2.8 1.2-4.2 2.9 2.6 4.2 6 3 9.2-1.1 3-3.8 4.9-7.2 4.9z"
+              fill="rgba(255,252,245,0.82)"
+              className="genie-steam"
+              style={{ animationDelay: "0.35s", filter: "blur(0.6px)" }}
+            />
+          </svg>
 
-          {/* Stylized overhead garnishes SVG (pure vector, zero external image risk) */}
+          {/* Pizza slice logo artwork (matches GenieOrb3D & icon.svg) */}
           <svg
             aria-hidden="true"
             viewBox="0 0 180 180"
-            className="h-[88%] w-[88%] drop-shadow-md"
+            className="h-[88%] w-[88%] drop-shadow-[0_12px_18px_rgba(66,18,0,0.45)]"
           >
-            {/* Golden spiced rice / noodle swirl */}
+            {/* Melted cheese triangle slice */}
             <path
-              d="M36 96c20-26 52-30 82-12 18 11 26 26 20 40"
-              fill="none"
-              stroke="#ffe8cc"
-              strokeWidth="12"
-              strokeLinecap="round"
-              opacity="0.88"
+              d="M38 56 C68 30, 112 30, 142 56 L90 150 Z"
+              fill="#ffe066"
+              stroke="#fffbf5"
+              strokeWidth="6.5"
+              strokeLinejoin="round"
+            />
+            {/* Subtle cheese melt shading */}
+            <path
+              d="M52 72 C74 58, 106 58, 128 72 L90 140 Z"
+              fill="#ffd43b"
+              opacity="0.55"
+            />
+            {/* Toasted golden crust */}
+            <path
+              d="M36 57 C67 28, 113 28, 144 57 L134 75 C107 52, 73 52, 46 75 Z"
+              fill="#d97706"
+              stroke="#fffbf5"
+              strokeWidth="3.2"
+              strokeLinejoin="round"
             />
             <path
-              d="M44 114c22-18 48-20 74-6"
+              d="M46 53 C71 34, 109 34, 134 53"
               fill="none"
-              stroke="#ffd43b"
-              strokeWidth="8"
+              stroke="#ffec99"
+              strokeWidth="3"
               strokeLinecap="round"
-              opacity="0.9"
+              opacity="0.72"
             />
-            {/* Paneer / tofu cubes */}
-            <rect x="52" y="54" width="24" height="22" rx="6" fill="#fff9db" transform="rotate(-14 64 65)" />
-            <rect x="78" y="42" width="22" height="20" rx="6" fill="#fff3bf" transform="rotate(11 89 52)" />
-            <rect x="108" y="58" width="21" height="19" rx="5" fill="#fff9db" transform="rotate(-6 118 67)" />
-            {/* Fresh green herbs / coriander leaves */}
-            <ellipse cx="66" cy="96" rx="9" ry="5" fill="#2b8a3e" transform="rotate(-25 66 96)" />
-            <ellipse cx="118" cy="92" rx="10" ry="5" fill="#37b24d" transform="rotate(28 118 92)" />
-            <ellipse cx="94" cy="118" rx="8" ry="4.5" fill="#2b8a3e" transform="rotate(-12 94 118)" />
-            {/* Crisp chili & lime wedges */}
-            <circle cx="96" cy="82" r="14" fill="#ffe066" />
-            <circle cx="96" cy="82" r="10.5" fill="#fff9db" />
-            <path d="M96 71.5v21M85.5 82h21" stroke="#fab005" strokeWidth="1.8" />
-            <circle cx="132" cy="110" r="5" fill="#e03131" />
-            <circle cx="56" cy="122" r="4.5" fill="#f59f00" />
-            {/* Roasted sesame speckles */}
-            <circle cx="72" cy="76" r="1.8" fill="#fff" opacity="0.9" />
-            <circle cx="114" cy="116" r="1.8" fill="#fff" opacity="0.9" />
-            <circle cx="88" cy="64" r="1.6" fill="#fff" opacity="0.85" />
+            {/* Tomato / pepperoni toppings */}
+            <circle cx="77" cy="86" r="10.5" fill="#e03131" />
+            <circle cx="73.5" cy="82.5" r="2.6" fill="#ffa8a8" opacity="0.65" />
+            <circle cx="107" cy="96" r="10" fill="#e03131" />
+            <circle cx="103.8" cy="92.8" r="2.4" fill="#ffa8a8" opacity="0.65" />
+            <circle cx="90" cy="121" r="8" fill="#e03131" />
+            <circle cx="87.5" cy="118.5" r="2" fill="#ffa8a8" opacity="0.65" />
+            {/* Fresh basil leaves */}
+            <ellipse
+              cx="96"
+              cy="75"
+              rx="10.5"
+              ry="5.5"
+              fill="#2b8a3e"
+              transform="rotate(-18 96 75)"
+            />
+            <ellipse
+              cx="74"
+              cy="112"
+              rx="7.5"
+              ry="4"
+              fill="#37b24d"
+              transform="rotate(24 74 112)"
+            />
+            {/* Paneer cubes */}
+            <rect
+              x="66"
+              y="98"
+              width="13"
+              height="13"
+              rx="3"
+              fill="#fff9db"
+              stroke="#f59f00"
+              strokeWidth="1.4"
+              transform="rotate(14 72.5 104.5)"
+            />
+            <rect
+              x="98"
+              y="107"
+              width="10.5"
+              height="10.5"
+              rx="2.6"
+              fill="#fff9db"
+              stroke="#f59f00"
+              strokeWidth="1.2"
+              transform="rotate(-16 103.2 112.2)"
+            />
           </svg>
         </div>
 
